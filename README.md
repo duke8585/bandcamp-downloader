@@ -184,3 +184,7 @@ If you have a logged in session in the browser, have used the `--browser`/`-b` f
 If you are downloading your collection in multiple formats, the script can't tell if an already downloaded zip file is the same format or not, and will happily overwrite it. So make sure to use different directories for different formats, either by running the script somewhere else or by supplying directories to the `--directory`/`-d` flag.
 
 If you are running windows and having issues getting things running (that is not related to WSL crashes, DBUS errors, or Visual C++ errors) you might have some luck with some of the information in [this issue report](https://github.com/easlice/bandcamp-downloader/issues/21).
+
+## Monthly batch (fork only)
+
+`monthly.py` runs one month end to end: it downloads the month's purchases as AIFF into `loaded/<YYYY-MM>`, flattens them to audio files only (aiff, mp3, m4a), moves the folder into the iCloud `bandcamp_exports` folder, then runs digger's `scripts/sync_library.py` to upload it to R2. `./monthly.py` takes the previous month, `./monthly.py 2026-11` a given one. `--skip-download`, `--no-move`, and `--no-sync` stop or resume at a step. It refuses to run when `loaded/<month>` or the iCloud month folder already holds files, so months never mix.
